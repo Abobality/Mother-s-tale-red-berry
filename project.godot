@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 global_player_stats="*uid://dn0f26k6ef0c"
+UiDialogue="*uid://bx0o8y763ndmq"
+DialogueDB="*uid://qpelfcwpaf51"
 
 [display]
 

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bx0o8y763ndmq"]
+
+[ext_resource type="Script" uid="uid://ccqtygw76p4ge" path="res://ui_dialogue.gd" id="1_7m86x"]
+
+[node name="UI_dialogue" type="CanvasLayer" unique_id=2068113760]
+layer = 10
+script = ExtResource("1_7m86x")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=471528973]
+custom_minimum_size = Vector2(120, 50)
+anchors_preset = -1
+anchor_top = -9.302777
+anchor_right = 1.0
+anchor_bottom = 1.0000007
+offset_left = 96.0
+offset_top = 3604.9998
+offset_bottom = -0.00024414063
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Box" type="VBoxContainer" parent="Panel" unique_id=2121051421]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="Panel/Box" unique_id=1587139747]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+bbcode_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Choices" type="VBoxContainer" parent="Panel/Box" unique_id=1152763034]
+layout_mode = 2
+
+[node name="Voice" type="AudioStreamPlayer" parent="." unique_id=1649800801]

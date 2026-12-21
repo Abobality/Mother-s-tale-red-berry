@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://dx01uktoqfwp7"]
 
 [ext_resource type="Script" uid="uid://c0uwhhstccxlp" path="res://scripts/teleporter.gd" id="1_eumkw"]
+[ext_resource type="Resource" uid="uid://wcs2lhgy58nl" path="res://omela_profile.tres" id="2_tuehi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(32, 32)
 
 [node name="Area2D" type="Area2D" unique_id=1093516524]
 script = ExtResource("1_eumkw")
+voice = ExtResource("2_tuehi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2097505077]
 shape = SubResource("RectangleShape2D_bhunq")

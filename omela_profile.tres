@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoiceProfile" format=3 uid="uid://wcs2lhgy58nl"]
+
+[ext_resource type="FontFile" uid="uid://dyg1m22qk3moo" path="res://fonts/RundockRegular-OGvyP.ttf" id="1_b6q2q"]
+[ext_resource type="Script" uid="uid://bvoky35hy3som" path="res://voice_profile.gd" id="1_bcnar"]
+[ext_resource type="AudioStream" uid="uid://ct6mwi4j18td5" path="res://sounds/sound_Omela_Text.wav" id="3_0hw1u"]
+
+[resource]
+script = ExtResource("1_bcnar")
+font = ExtResource("1_b6q2q")
+voice_blips = Array[AudioStream]([ExtResource("3_0hw1u")])
+metadata/_custom_type_script = "uid://bvoky35hy3som"

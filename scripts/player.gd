@@ -2,7 +2,11 @@ extends CharacterBody2D
 
 @onready var animator = $AnimationPlayer
 @onready var sprite =$Sprite2D
+@onready var step_player: AudioStreamPlayer = $StepAudioPlayer
+@onready var snow_detector: Area2D = $SnowDetector 
 
+@export var snow_steps: AudioStream
+@export var default_steps: AudioStream
 
 enum STATES {
 	IDLE,
@@ -33,9 +37,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(_delta: float) -> void:
 	change_state()
 	
-func _process(delta: float) -> void:
-	pass
-	
+
 func change_state() -> void:
 	match state:
 		STATES.IDLE:
@@ -74,4 +76,12 @@ func animate_move() -> void:
 		&"ui_left":
 			animator.play("move_left")
 		&"ui_right":
-			animator.play("move_right")			
+			animator.play("move_right")
+
+
+func play_footstep() -> void:
+	if snow_detector.has_overlapping_bodies():
+		step_player.stream = snow_steps
+
+	if step_player.stream != null:
+		step_player.play()
