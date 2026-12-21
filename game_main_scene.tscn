@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bpmqlgivbtbcl"]
+
+[ext_resource type="PackedScene" uid="uid://iemdmj2v7kah" path="res://maps/map_street.tscn" id="1_rhntn"]
+
+[node name="game_main_scene" type="Node2D" unique_id=627021290]
+
+[node name="map_Street" parent="." unique_id=186040653 instance=ExtResource("1_rhntn")]
