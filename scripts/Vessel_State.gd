@@ -3,10 +3,10 @@ extends Node
 signal time_changed(current_time: float, max_time: float)
 signal time_expired
 
-@export var max_time: float = 10.0
+@export var max_time: float = 100.0
 
 
-var time: float = 10.0
+var time: float = 100.0
 var is_expired: bool = false
 
 func _ready() -> void:

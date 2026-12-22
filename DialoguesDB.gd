@@ -33,6 +33,7 @@ var DIALOGUES: Dictionary = {
 			"secret_open": {
 				"text": "[color=cyan]Щёлк![/color] Замок открылся бесшумно.",
 				"next": "END",
+				"action": "open door"
 			},
 		},
 	},

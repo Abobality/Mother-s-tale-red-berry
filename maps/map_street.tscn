@@ -411,9 +411,11 @@ shape = SubResource("RectangleShape2D_sn0t7")
 
 [node name="Teleports" type="Node2D" parent="." unique_id=745857855]
 
+[node name="Area2D" parent="Teleports" unique_id=1093516524 instance=ExtResource("4_wmxr5")]
+position = Vector2(208, 128)
+signal_to_emit = &"enter_to_home"
+dialogue_id = "door"
+
 [node name="CharacterBody2D" parent="." unique_id=1201864734 instance=ExtResource("3_gn5l2")]
 y_sort_enabled = true
 position = Vector2(304, 112)
-
-[node name="Area2D" parent="." unique_id=1093516524 instance=ExtResource("4_wmxr5")]
-position = Vector2(208, 128)
