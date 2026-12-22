@@ -8,7 +8,6 @@ const THOUGHT_VOICE: VoiceProfile = preload("res://omela_profile.tres")
 @onready var hint_label: Label = $Backdrop/HintLabel
 
 var _bubbles: Dictionary = {} # { "thought_id": ThoughtBubble }
-var _selected_bubble: ThoughtBubble = null
 
 func _ready() -> void:
 	backdrop.hide()
@@ -23,7 +22,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_focus_next") and not UiDialogue.is_active:
 		backdrop.visible = not backdrop.visible
 		UiDialogue.clear()
-		_clear_selection()
 
 func _on_thought_added(thought_id: String) -> void:
 	if _bubbles.has(thought_id):
@@ -43,38 +41,20 @@ func _on_thought_added(thought_id: String) -> void:
 
 func _on_thought_removed(thought_id: String) -> void:
 	if _bubbles.has(thought_id):
-		var bubble: ThoughtBubble = _bubbles[thought_id]
-		if _selected_bubble == bubble:
-			_selected_bubble = null
-		bubble.queue_free()
+		_bubbles[thought_id].queue_free()
 		_bubbles.erase(thought_id)
 
 func _on_bubble_dropped(source_id: String, target_id: String) -> void:
-	_clear_selection()
 	var result: String = thoughts.combine(source_id, target_id)
 	if not result.is_empty():
 		hint_label.text = "Озарение: " + thoughts.get_title(result)
+		UiDialogue.show_hint("[color=yellow]Озарение![/color] " + thoughts.get_description(result), THOUGHT_VOICE)
 
 func _on_bubble_clicked(bubble: ThoughtBubble) -> void:
-	if _selected_bubble == null:
-		_selected_bubble = bubble
-		bubble.set_selected(true)
-		UiDialogue.show_hint("[color=cyan]" + thoughts.get_title(bubble.thought_id) + ":[/color] " + thoughts.get_description(bubble.thought_id), THOUGHT_VOICE)
-	elif _selected_bubble == bubble:
-		_clear_selection()
-		UiDialogue.clear()
-	else:
-		var first_id: String = _selected_bubble.thought_id
-		var second_id: String = bubble.thought_id
-		_clear_selection()
-		var result: String = thoughts.combine(first_id, second_id)
-		if not result.is_empty():
-			UiDialogue.show_hint("[color=yellow]Озарение![/color] " + thoughts.get_description(result), THOUGHT_VOICE)
+	UiDialogue.show_hint(
+		"[color=cyan]" + thoughts.get_title(bubble.thought_id) + ":[/color] " + thoughts.get_description(bubble.thought_id),
+		THOUGHT_VOICE
+	)
 
 func _on_combination_failed(_a: String, _b: String) -> void:
 	UiDialogue.show_hint("[shake]Нет, эти мысли никак не складываются...[/shake]", THOUGHT_VOICE)
-
-func _clear_selection() -> void:
-	if _selected_bubble:
-		_selected_bubble.set_selected(false)
-		_selected_bubble = null

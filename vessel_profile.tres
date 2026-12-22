@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="VoiceProfile" format=3 uid="uid://yyq41hs8ebfi"]
+
+[ext_resource type="FontFile" uid="uid://nlb2dko3j1fr" path="res://fonts/00361_V3-MediumItalic.ttf" id="1_07jit"]
+[ext_resource type="Script" uid="uid://bvoky35hy3som" path="res://voice_profile.gd" id="1_aytm4"]
+[ext_resource type="AudioStream" uid="uid://ksb4g2tb0wqh" path="res://sounds/sound_Vessel_Text.wav" id="3_tyg5o"]
+
+[resource]
+script = ExtResource("1_aytm4")
+font = ExtResource("1_07jit")
+voice_blips = Array[AudioStream]([ExtResource("3_tyg5o")])
+char_delay = 0.115
+pitch_min = 1.105
+pitch_max = 1.46
+metadata/_custom_type_script = "uid://bvoky35hy3som"

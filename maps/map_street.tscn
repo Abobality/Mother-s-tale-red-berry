@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://4vgdcxpyxkv3" path="res://sprite_atlases/tileset_street.png" id="2_gn5l2"]
 [ext_resource type="PackedScene" uid="uid://dl6k66pnyn634" path="res://Player.tscn" id="3_gn5l2"]
 [ext_resource type="PackedScene" uid="uid://dx01uktoqfwp7" path="res://teleporter.tscn" id="4_wmxr5"]
+[ext_resource type="PackedScene" uid="uid://dx063qntm3iun" path="res://NPC/npc_Old_man.tscn" id="5_4k0jh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_itq6k"]
 texture = ExtResource("2_gn5l2")
@@ -419,3 +420,6 @@ dialogue_id = "door"
 [node name="CharacterBody2D" parent="." unique_id=1201864734 instance=ExtResource("3_gn5l2")]
 y_sort_enabled = true
 position = Vector2(304, 112)
+
+[node name="NPC" parent="." unique_id=311902602 instance=ExtResource("5_4k0jh")]
+position = Vector2(232, 168)

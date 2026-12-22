@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cl6croq2e5aq4"]
+
+[ext_resource type="Script" uid="uid://btkr033t7byaj" path="res://NPC/npc_old.gd" id="1_av346"]
+[ext_resource type="Texture2D" uid="uid://rx027fib7hp2" path="res://sprite_atlases/chars_spritesheet.png" id="2_s1ntf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhunq"]
+atlas = ExtResource("2_s1ntf")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(16, 16)
+
+[node name="NPC" type="Area2D" unique_id=311902602]
+script = ExtResource("1_av346")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1520516208]
+texture = SubResource("AtlasTexture_bhunq")
+hframes = 4
+vframes = 15
+frame = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1602998332]
+shape = SubResource("RectangleShape2D_bhunq")
