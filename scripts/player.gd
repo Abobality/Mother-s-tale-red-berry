@@ -2,8 +2,6 @@ extends CharacterBody2D
 
 @onready var animator = $AnimationPlayer
 @onready var sprite =$Sprite2D
-@onready var step_player: AudioStreamPlayer = $StepAudioPlayer
-@onready var snow_detector: Area2D = $SnowDetector 
 
 @export var snow_steps: AudioStream
 @export var default_steps: AudioStream
@@ -23,6 +21,16 @@ const ACTIONS: Dictionary = {
 	&"ui_up": Vector2.UP,
 	&"ui_down": Vector2.DOWN,
 }
+
+func _ready() -> void:
+	UiDialogue.dialogue_started.connect(func() -> void:
+		state = STATES.TALK
+		move_stack.clear()
+	)
+	UiDialogue.dialogue_finished.connect(func() -> void:
+		state = STATES.IDLE if move_stack.is_empty() else STATES.MOVE
+	)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	for action: StringName in ACTIONS:
@@ -77,11 +85,3 @@ func animate_move() -> void:
 			animator.play("move_left")
 		&"ui_right":
 			animator.play("move_right")
-
-
-func play_footstep() -> void:
-	if snow_detector.has_overlapping_bodies():
-		step_player.stream = snow_steps
-
-	if step_player.stream != null:
-		step_player.play()

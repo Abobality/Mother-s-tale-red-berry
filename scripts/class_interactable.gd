@@ -13,8 +13,11 @@ func _exit_tree() -> void:
 		_set_hovered(false)
 
 func _input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if UiDialogue.is_active:
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_interact()
+
 
 func _interact() -> void:
 	pass

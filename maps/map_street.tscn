@@ -354,6 +354,7 @@ tile_map_data = PackedByteArray("AAAFABIAAAAVAAAAAAAFABMAAAAWAAMAAAAGABIAAAAWAAA
 tile_set = ExtResource("1_g6nnt")
 
 [node name="Colissions" type="Node2D" parent="." unique_id=1407512118]
+visible = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Colissions" unique_id=167684579]
 
