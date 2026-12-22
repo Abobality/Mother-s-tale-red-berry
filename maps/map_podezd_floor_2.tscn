@@ -2,6 +2,8 @@
 
 [ext_resource type="TileSet" uid="uid://gowmt8s55q2n" path="res://tilesets/ts_floor_tileset.tres" id="1_grvke"]
 [ext_resource type="TileSet" uid="uid://ipkeftg8w4es" path="res://tilesets/ts_street_tileser.tres" id="2_07vd7"]
+[ext_resource type="PackedScene" uid="uid://dl6k66pnyn634" path="res://Player.tscn" id="3_mheb7"]
+[ext_resource type="PackedScene" uid="uid://dx01uktoqfwp7" path="res://teleporter.tscn" id="4_xetr8"]
 
 [node name="map_podezd_floor_2" type="Node2D" unique_id=936889483]
 y_sort_enabled = true
@@ -37,3 +39,23 @@ polygon = PackedVector2Array(96, 128, 112, 128, 112, 120, 128, 120, 128, 136, 14
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Collisions/StaticBody2D" unique_id=310458586]
 polygon = PackedVector2Array(208, 80, 208, 96, 176, 96, 176, 80, 96, 80, 96, 128, 96, 216, 40, 216, 40, 8, 208, 8)
+
+[node name="CharacterBody2D" parent="." unique_id=1201864734 instance=ExtResource("3_mheb7")]
+position = Vector2(248, 88)
+
+[node name="Teleports" type="Node2D" parent="." unique_id=579031224]
+
+[node name="Area2D" parent="Teleports" unique_id=1093516524 instance=ExtResource("4_xetr8")]
+position = Vector2(240, 64)
+signal_to_emit = &"enter_to_old"
+dialogue_id = "door"
+
+[node name="Area2D2" parent="Teleports" unique_id=308681224 instance=ExtResource("4_xetr8")]
+position = Vector2(272, 96)
+signal_to_emit = &"enter_to_home_floor1"
+dialogue_id = "door"
+
+[node name="Area2D3" parent="Teleports" unique_id=2103491018 instance=ExtResource("4_xetr8")]
+position = Vector2(272, 160)
+signal_to_emit = &"enter_to_home_floor3"
+dialogue_id = "door"

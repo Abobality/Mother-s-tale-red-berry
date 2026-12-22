@@ -2,6 +2,8 @@
 
 [ext_resource type="TileSet" uid="uid://gowmt8s55q2n" path="res://tilesets/ts_floor_tileset.tres" id="1_1wfwc"]
 [ext_resource type="TileSet" uid="uid://ipkeftg8w4es" path="res://tilesets/ts_street_tileser.tres" id="2_gkmjt"]
+[ext_resource type="PackedScene" uid="uid://dx01uktoqfwp7" path="res://teleporter.tscn" id="3_bu4fe"]
+[ext_resource type="PackedScene" uid="uid://dl6k66pnyn634" path="res://Player.tscn" id="4_4p2ks"]
 
 [node name="map_old_man_aparts" type="Node2D" unique_id=936889483]
 y_sort_enabled = true
@@ -31,11 +33,22 @@ tile_map_data = PackedByteArray("AAAFAAcAAAAQAA4AAAAFAAgAAAAQAA8AAAAPAAkAAAAWAAw
 tile_set = ExtResource("2_gkmjt")
 
 [node name="Collisions" type="Node2D" parent="." unique_id=334525028]
+visible = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Collisions" unique_id=366725437]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/StaticBody2D" unique_id=441828975]
-polygon = PackedVector2Array(96, 120, 96, 176, 112, 176, 112, 120, 144, 120, 144, 144, 128, 144, 128, 176, 160, 176, 160, 144, 176, 144, 176, 160, 192, 160, 192, 144, 272, 144, 272, 136, 288, 136, 328, 136, 328, 232, 16, 232, 16, 120)
+polygon = PackedVector2Array(96, 120, 96, 176, 112, 176, 112, 128, 144, 128, 144, 144, 128, 144, 128, 176, 160, 176, 160, 144, 176, 144, 176, 160, 192, 160, 192, 144, 272, 144, 272, 136, 288, 136, 328, 136, 328, 232, 16, 232, 16, 120)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Collisions/StaticBody2D" unique_id=1245276241]
 polygon = PackedVector2Array(96, 120, 96, 112, 144, 112, 144, 96, 160, 96, 160, 128, 192, 128, 192, 96, 208, 96, 208, 128, 224, 128, 224, 112, 288, 112, 288, 136, 328, 136, 328, 40, 16, 40, 16, 120)
+
+[node name="Teleports" type="Node2D" parent="." unique_id=519339892]
+
+[node name="Area2D" parent="Teleports" unique_id=1093516524 instance=ExtResource("3_bu4fe")]
+position = Vector2(144, 176)
+signal_to_emit = &"enter_to_home_floor3"
+dialogue_id = "door"
+
+[node name="CharacterBody2D" parent="." unique_id=1201864734 instance=ExtResource("4_4p2ks")]
+position = Vector2(144, 168)

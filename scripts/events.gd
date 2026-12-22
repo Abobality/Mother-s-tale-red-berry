@@ -1,3 +1,8 @@
 extends Node
 
-signal enter_to_home
+signal enter_to_home_floor1
+signal enter_to_home_floor2
+signal enter_to_home_floor3
+signal get_out
+signal enter_to_old
+signal enter_to_girl

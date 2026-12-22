@@ -20,7 +20,7 @@ var DIALOGUES: Dictionary = {
 				"text": "I need to [shake rate=25.0 level=8 connected=1][color=red]OPEN THIS DOOR[/color][/shake]",
 				"choices": [
 					# Обычный вариант виден, пока нет мысли
-					{"label": "Open", "next": "activate", "action": "open_door", "hide_if_thought": "know_crowbar_trick"},
+					{"label": "Open", "next": "activate",  "hide_if_thought": "know_crowbar_trick"},
 					# Особый вариант появится только после осмотра таблички!
 					{"label": "[Мысль] Поддеть замок по символу с таблички", "next": "secret_open", "req_thought": "know_crowbar_trick"},
 					{"label": "Run away", "next": "END"},
@@ -28,12 +28,13 @@ var DIALOGUES: Dictionary = {
 			},
 			"activate": {
 				"text": "Дверь открыта!",
+				"action": "open_door",
 				"next": "END",
 			},
 			"secret_open": {
 				"text": "[color=cyan]Щёлк![/color] Замок открылся бесшумно.",
 				"next": "END",
-				"action": "open door"
+				"action": "open_door"
 			},
 		},
 	},
