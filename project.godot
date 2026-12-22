@@ -20,6 +20,9 @@ config/icon="res://icon.svg"
 global_player_stats="*uid://dn0f26k6ef0c"
 UiDialogue="*uid://bx0o8y763ndmq"
 DialogueDB="*uid://qpelfcwpaf51"
+thoughts="*uid://71e1f54j44jh"
+UiThougthCloud="*uid://b8lq844fprq1x"
+VesselState="*uid://bcqrbduey81jt"
 
 [display]
 

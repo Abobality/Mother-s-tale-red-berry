@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b8lq844fprq1x"]
+
+[ext_resource type="Script" uid="uid://dwhbq7g4mfksn" path="res://ui_thougth_cloud.gd" id="1_k7f1h"]
+
+[node name="ui_thougth_cloud" type="CanvasLayer" unique_id=1381741382]
+script = ExtResource("1_k7f1h")
+
+[node name="Backdrop" type="Panel" parent="." unique_id=436093117]
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="BerriesArea" type="Control" parent="Backdrop" unique_id=700544729]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HintLabel" type="Label" parent="Backdrop" unique_id=1766711157]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
